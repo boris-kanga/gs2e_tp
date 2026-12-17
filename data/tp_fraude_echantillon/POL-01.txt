@@ -1,0 +1,12 @@
+DOCUMENT INTERNE : POLITIQUE DE CONFORMITÉ ET ANTI-FRAUDE (RÉF : POL-01)
+Objet : Règles d'escalade et de blocage des transactions par carte.
+
+1. RÈGLE DE RATIO DE PLAFOND (SEUIL D'ALERTE)
+- Toute transaction unique dont le montant (amount) dépasse 40 % de la limite de crédit de la carte (credit_limit) doit déclencher une alerte de niveau 1 (Vérification manuelle).
+- Si ce ratio dépasse 75 % sur un code marchand appartenant aux plages à risque élevé (4800-4999 : Services publics/Télécoms ou 7995 : Jeux d'argent), la transaction doit être immédiatement BLOQUÉE.
+
+2. RÈGLE DE COHÉRENCE PROFIL / REVENUS (LCB-FT)
+- Conformément aux indicateurs AML Red Flags, si le cumul des transactions d'un client sur 30 jours dépasse 50 % de son revenu annuel déclaré (yearly_income), le dossier doit être transmis à la cellule LCB-FT pour déclaration de soupçon.
+
+3. RÈGLE DE VÉLOCITÉ (FRACTIONNEMENT / SMURFING)
+- Plus de 4 transactions réalisées chez le même marchand (merchant_id) en moins de 24 heures constituent un indice de fractionnement (Red Flag CILEx) et imposent un gel temporaire de la carte.
